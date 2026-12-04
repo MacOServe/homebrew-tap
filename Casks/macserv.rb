@@ -2,14 +2,22 @@ cask "macserv" do
   version "0.9.0-beta.1"
   sha256 "7ce28942850de56b59135857b8b6296841543aef097da2c31b36508fc0251be0"
 
-  url "https://github.com/MacOServe/macserv/releases/download/v#{version}/MacServ-#{version.major_minor_patch}.dmg"
+  url "https://github.com/MacOServe/macserv/releases/download/v#{version}/MacServ-#{version.split("-").first}.dmg"
   name "MacServ"
   desc "Websites, web apps and file sharing for a home or office server"
   homepage "https://macoserve.github.io/"
 
+  # Includes pre-releases (betas), which the standard GitHub check skips.
   livecheck do
     url :url
-    strategy :github_releases
+    regex(/^v?(\d+(?:\.\d+)+(?:-[\w.]+)?)$/i)
+    strategy :github_releases do |json, regex|
+      json.filter_map do |release|
+        next if release["draft"]
+
+        release["tag_name"]&.[](regex, 1)
+      end
+    end
   end
 
   depends_on arch: :arm64
