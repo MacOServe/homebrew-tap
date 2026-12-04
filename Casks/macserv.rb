@@ -1,8 +1,8 @@
 cask "macserv" do
-  version "0.9.0-beta.1"
+  version "0.9.0,beta.1"
   sha256 "7ce28942850de56b59135857b8b6296841543aef097da2c31b36508fc0251be0"
 
-  url "https://github.com/MacOServe/macserv/releases/download/v#{version}/MacServ-#{version.split("-").first}.dmg"
+  url "https://github.com/MacOServe/macserv/releases/download/v#{version.csv.first}-#{version.csv.second}/MacServ-#{version.csv.first}.dmg"
   name "MacServ"
   desc "Websites, web apps and file sharing for a home or office server"
   homepage "https://macoserve.github.io/"
@@ -15,7 +15,7 @@ cask "macserv" do
       json.filter_map do |release|
         next if release["draft"]
 
-        release["tag_name"]&.[](regex, 1)
+        release["tag_name"]&.[](regex, 1)&.sub("-", ",")
       end
     end
   end
