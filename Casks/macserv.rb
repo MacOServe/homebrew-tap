@@ -1,8 +1,8 @@
 cask "macserv" do
-  version "0.9.0,beta.1"
-  sha256 "7ce28942850de56b59135857b8b6296841543aef097da2c31b36508fc0251be0"
+  version "0.9.0,beta.2"
+  sha256 "f7e19c498f33666609ae52f3ff34e210245476a9bca4c105953bdd626bddfdb2"
 
-  url "https://github.com/MacOServe/macserv/releases/download/v#{version.csv.first}-#{version.csv.second}/MacServ-#{version.csv.first}.dmg"
+  url "https://github.com/MacOServe/macserv/releases/download/v#{version.csv.first}-#{version.csv.second}/MacServ-#{version.csv.first}-#{version.csv.second}.dmg"
   name "MacServ"
   desc "Websites, web apps and file sharing for a home or office server"
   homepage "https://macoserve.github.io/"
