@@ -1,6 +1,6 @@
 cask "macserv" do
-  version "0.9.0-beta.3"
-  sha256 "2568387a6990cf37eae3b704f6f11d8fa2f4d536e63a072b053eb75ef9ba5e28"
+  version "0.9.0-beta.4"
+  sha256 "429050f77581bc3521f30ca4621549cfa670fa1e290d730e167fa6875c1f0a69"
 
   url "https://github.com/MacOServe/macserv/releases/download/v#{version}/MacServ-#{version}.dmg"
   name "MacServ"
@@ -38,9 +38,7 @@ cask "macserv" do
   ]
 
   caveats <<~EOS
-    MacServ is in public beta and isn't notarised by Apple yet. The first time you open it,
-    macOS says it can't check it: click Done, then open System Settings › Privacy & Security
-    and click Open Anyway next to the message about MacServ.
+    MacServ is in public beta.
 
     When MacServ asks, allow its helper in System Settings › General › Login Items & Extensions.
   EOS
