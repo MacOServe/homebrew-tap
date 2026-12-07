@@ -19,16 +19,11 @@ MacServ is in public beta and isn't notarised by Apple yet, so the first time yo
 
 ## Releasing a new version
 
-Update `version` and `sha256` in [Casks/macserv.rb](Casks/macserv.rb) to the new release's
-(`shasum -a 256 MacServ-X.Y.Z.dmg`). From 0.9.0 beta 2 on, the disk image is named after the
-whole tag (`MacServ-0.9.0-beta.2.dmg` for `v0.9.0-beta.2`), so the cask becomes simply:
+Update `version` and `sha256` in [Casks/macserv.rb](Casks/macserv.rb) to the new release's: the
+version is the whole tag without its `v` (`0.9.0-beta.3` for `v0.9.0-beta.3`), and the checksum is
+`shasum -a 256 MacServ-<version>.dmg`. The URL and the livecheck block follow the version.
 
-```ruby
-version "0.9.0-beta.2"
-url "https://github.com/MacOServe/macserv/releases/download/v#{version}/MacServ-#{version}.dmg"
-```
-
-and the livecheck block can drop its `.sub("-", ",")`. Then check it:
+Then check it:
 
 ```sh
 brew style Casks/macserv.rb
