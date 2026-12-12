@@ -1,6 +1,6 @@
 cask "macserv" do
-  version "1.0.0-beta.3"
-  sha256 "6c987e2b74dfd630a2c4f407233506d4cdffd1a1cc33dbf47cb4d7cb7444f6f9"
+  version "1.0.0-beta.4"
+  sha256 "254f05b38314d2a8b521df0a221ca984208dc466a5b26d046510f2a8f442c563"
 
   url "https://github.com/MacOServe/macserv/releases/download/v#{version}/MacServ-#{version}.dmg"
   name "MacServ"
